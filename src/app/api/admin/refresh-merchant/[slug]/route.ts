@@ -16,6 +16,7 @@
  *   - Provider record missing in DB → 412 with hint to create one
  */
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { MERCHANT_FEEDS } from "@/config/merchants";
@@ -169,6 +170,13 @@ export async function POST(
         }),
       },
     });
+    // Deal pages now hold a week-long cache. A fresh import is exactly
+    // when those prices change, so drop them here rather than expiring
+    // on a timer that keeps the database permanently awake.
+    if (result.ok && (result.counts.created > 0 || result.counts.updated > 0)) {
+      revalidatePath("/deals/[id]", "page");
+    }
+
     return NextResponse.json(result);
   } catch (err) {
     const msg = err instanceof Error ? err.message : "unknown error";

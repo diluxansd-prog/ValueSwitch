@@ -49,9 +49,13 @@ interface DealDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-// Deal prices are refreshed by the Sunday feed cron — re-render daily so
-// updated prices reach the static pages without a redeploy.
-export const revalidate = 86400;
+// ~2,900 deal pages. At a 24-hour TTL one of them regenerated roughly
+// every 30 seconds, so Neon's compute never got the five idle minutes it
+// needs to suspend — around £11/month for a site that is mostly idle.
+// Feeds import weekly and the import invalidates these pages on its way
+// out (see /api/admin/refresh-merchant), so a week-long TTL costs no
+// freshness.
+export const revalidate = 604800;
 
 export async function generateStaticParams() {
   const slugs = await getAllDealSlugs();
