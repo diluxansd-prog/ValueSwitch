@@ -134,12 +134,15 @@ export function ComparisonCard({ plan }: ComparisonCardProps) {
         </div>
       )}
 
-      <CardContent className="p-5">
+      {/* Container query, not a viewport breakpoint: the card is often ~350px
+          wide inside a 3-column grid on a wide screen, where the row layout
+          pushed the price and "View deal" button out of the card. */}
+      <CardContent className="@container p-5">
         {/* Main row: Provider | Deal info | Data | Price | CTA */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <div className="flex flex-col gap-4 @3xl:flex-row @3xl:items-center @3xl:gap-6">
 
           {/* Provider + Deal name */}
-          <div className="flex items-center gap-3 sm:w-[200px] sm:shrink-0">
+          <div className="flex items-center gap-3 @3xl:w-[200px] @3xl:shrink-0">
             <PlanThumbnail plan={plan} />
             {/*
               PlanThumbnail prefers the product image, falls back to the
@@ -155,7 +158,7 @@ export function ComparisonCard({ plan }: ComparisonCardProps) {
           </div>
 
           {/* Data / Minutes / Texts - big stats */}
-          <div className="flex items-center gap-4 sm:gap-6 sm:flex-1">
+          <div className="flex items-center gap-4 @3xl:gap-6 @3xl:flex-1">
             {plan.dataAllowance && (
               <div className="text-center">
                 <p className="text-2xl font-bold tracking-tight">
@@ -182,8 +185,8 @@ export function ComparisonCard({ plan }: ComparisonCardProps) {
           </div>
 
           {/* Price */}
-          <div className="text-center sm:text-right sm:shrink-0">
-            <div className="flex items-baseline gap-0.5 sm:justify-end">
+          <div className="text-center @3xl:text-right @3xl:shrink-0">
+            <div className="flex items-baseline gap-0.5 @3xl:justify-end">
               <span className="text-lg font-bold text-foreground">£{priceWhole}</span>
               {pricePence > 0 && (
                 <span className="text-lg font-bold">.{pricePence.toString().padStart(2, "0")}</span>
@@ -210,7 +213,7 @@ export function ComparisonCard({ plan }: ComparisonCardProps) {
           </div>
 
           {/* CTA */}
-          <div className="flex flex-col gap-2 sm:shrink-0">
+          <div className="flex flex-col gap-2 @3xl:shrink-0">
             <Button
               asChild
               className="bg-[#1a365d] text-white hover:bg-[#2a4a7f] font-semibold px-6"
