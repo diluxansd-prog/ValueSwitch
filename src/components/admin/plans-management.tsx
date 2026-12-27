@@ -25,9 +25,11 @@ interface PlanData {
 export function PlansManagement({
   plans,
   categories,
+  totalCount,
 }: {
   plans: PlanData[];
   categories: string[];
+  totalCount: number;
 }) {
   const router = useRouter();
   const [search, setSearch] = useState("");
@@ -70,7 +72,9 @@ export function PlansManagement({
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Plans & Deals</h1>
         <p className="text-muted-foreground mt-1">
-          Manage {plans.length} plans across all categories
+          {totalCount > plans.length
+            ? `Showing the ${plans.length} newest of ${totalCount.toLocaleString("en-GB")} plans across all categories`
+            : `Manage ${totalCount.toLocaleString("en-GB")} plans across all categories`}
         </p>
       </div>
 
@@ -135,7 +139,9 @@ export function PlansManagement({
                     </td>
                     <td className="px-4 py-3 hidden md:table-cell">
                       <span className="text-sm font-medium">
-                        £{plan.monthlyCost.toFixed(2)}/mo
+                        {/* SIM-free handsets are one-off purchases; same wording as the public site */}
+                        £{plan.monthlyCost.toFixed(2)}
+                        {plan.subcategory === "sim-free" ? " total" : "/mo"}
                       </span>
                     </td>
                     <td className="px-4 py-3 hidden md:table-cell">
