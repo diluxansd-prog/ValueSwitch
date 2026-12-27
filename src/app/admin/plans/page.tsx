@@ -46,6 +46,7 @@ export default async function AdminPlansPage() {
         providerName: p.provider.name,
       }))}
       categories={categories.map((c) => c.category)}
+      totalCount={categories.reduce((sum, c) => sum + c._count.id, 0)}
     />
   );
 }
