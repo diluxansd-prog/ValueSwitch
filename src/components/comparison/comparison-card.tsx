@@ -186,7 +186,7 @@ export function ComparisonCard({ plan }: ComparisonCardProps) {
 
           {/* Price */}
           <div className="text-center @3xl:text-right @3xl:shrink-0">
-            <div className="flex items-baseline gap-0.5 @3xl:justify-end">
+            <div className="flex items-baseline justify-center gap-0.5 @3xl:justify-end">
               <span className="text-lg font-bold text-foreground">£{priceWhole}</span>
               {pricePence > 0 && (
                 <span className="text-lg font-bold">.{pricePence.toString().padStart(2, "0")}</span>

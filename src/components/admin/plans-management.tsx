@@ -73,7 +73,7 @@ export function PlansManagement({
         <h1 className="text-3xl font-bold tracking-tight">Plans & Deals</h1>
         <p className="text-muted-foreground mt-1">
           {totalCount > plans.length
-            ? `Showing the ${plans.length} newest of ${totalCount.toLocaleString("en-GB")} plans across all categories`
+            ? `${totalCount.toLocaleString("en-GB")} plans in total. Only the ${plans.length} newest are loaded here.`
             : `Manage ${totalCount.toLocaleString("en-GB")} plans across all categories`}
         </p>
       </div>
@@ -139,9 +139,9 @@ export function PlansManagement({
                     </td>
                     <td className="px-4 py-3 hidden md:table-cell">
                       <span className="text-sm font-medium">
-                        {/* SIM-free handsets are one-off purchases; same wording as the public site */}
+                        {/* SIM-free handsets and travel eSIMs are one-off purchases, not monthly */}
                         £{plan.monthlyCost.toFixed(2)}
-                        {plan.subcategory === "sim-free" ? " total" : "/mo"}
+                        {["sim-free", "travel-esim"].includes(plan.subcategory) ? " total" : "/mo"}
                       </span>
                     </td>
                     <td className="px-4 py-3 hidden md:table-cell">

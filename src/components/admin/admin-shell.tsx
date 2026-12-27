@@ -201,7 +201,7 @@ export function AdminShell({
     <div className="flex min-h-screen bg-muted/30">
       {/* Desktop sidebar */}
       {/* Sticky below the 77px site header, so it never covers the promo banner or header */}
-      <aside className="hidden lg:flex lg:w-72 lg:shrink-0 lg:flex-col lg:sticky lg:top-[77px] lg:h-[calc(100vh-77px)] border-r bg-background">
+      <aside className="hidden lg:flex lg:w-72 lg:shrink-0 lg:flex-col lg:sticky lg:top-[77px] lg:h-[calc(100vh-77px)] lg:overflow-y-auto border-r bg-background">
         <SidebarContent user={user} pathname={pathname} />
       </aside>
 
@@ -222,7 +222,7 @@ export function AdminShell({
       {/* Main content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top bar (mobile) */}
-        <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-md px-4 lg:hidden">
+        <header className="sticky top-[77px] z-40 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-md px-4 lg:hidden">
           <Button
             variant="ghost"
             size="icon"
